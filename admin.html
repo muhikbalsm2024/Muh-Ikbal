@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id" data-site="./"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin portofolio</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f7fe,#070d1c);--card:light-dark(#fff,#101a30);--ink:light-dark(#0b1428,#eef3ff);--soft:light-dark(#4b5870,#a9b6cf);--line:light-dark(#d6e0f0,#2a3a5c);--tint:light-dark(#dfeafd,#132447);--blue:#1558d6;--link:light-dark(#1558d6,#8fb8ff);--red:light-dark(#b3261e,#ff9b93)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:20px}h2{font-size:27px;letter-spacing:-.02em;line-height:1.15}h3{font-size:17px}.soft{color:var(--soft);font-size:14px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.b{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}.b.p{background:var(--blue);border-color:var(--blue);color:#fff}.b:disabled{opacity:.5;cursor:default}
+input:not([type=checkbox]),textarea,select{width:100%;min-height:46px;padding:10px 12px;border:1px solid light-dark(#9aa9c2,#52658c);border-radius:10px;background:var(--bg)}textarea{min-height:110px;resize:vertical;line-height:1.5}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#login{min-height:100svh;display:grid;place-items:center;padding:16px}#login form{width:min(380px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:14px}
+header{position:sticky;top:0;z-index:4;background:var(--card);border-bottom:1px solid var(--line);padding:10px max(16px,calc(50vw - 520px));display:flex;align-items:center;gap:10px}header h1{margin-right:auto}
+#demo{background:var(--tint);padding:10px max(16px,calc(50vw - 520px));font-size:14px}
+#wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding:24px max(16px,calc(50vw - 520px)) 120px}
+#tabs{display:flex;flex-direction:column;gap:2px;position:sticky;top:88px;align-self:start}#tabs button{border:0;background:none;text-align:left;min-height:44px;padding:8px 14px;border-radius:10px;white-space:nowrap}#tabs button[aria-current]{background:var(--tint);color:var(--link);font-weight:700}
+#form{display:grid;gap:20px;margin-top:20px}.f>label,.f>.l{display:block;font-weight:600;margin-bottom:6px}.f .soft{margin-top:5px}
+.f details{margin-top:8px}.f summary{color:var(--link);font-size:14px;font-weight:600;padding:9px 0;cursor:pointer}
+.photo{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.photo img{width:104px;height:104px;object-fit:cover;border-radius:12px;background:var(--tint)}.photo div{display:flex;flex-wrap:wrap;gap:8px}
+.list{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}.lh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px}.item>summary{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font-weight:600;list-style:none}.item>summary::-webkit-details-marker{display:none}.item>summary span:first-child{flex:1;overflow-wrap:anywhere}.item>summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0}.item[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.tag{font-size:13px;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--soft);border-radius:7px;padding:2px 8px}
+.in{padding:4px 16px 16px;display:grid;gap:16px}.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;accent-color:var(--blue)}.act{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:14px}.del{color:var(--red);margin-left:auto}
+#bar{position:fixed;z-index:4;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px max(16px,calc(50vw - 520px));padding-bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}#state{flex:1;font-size:14px;color:var(--soft);line-height:1.35}#state.err{color:var(--red);font-weight:600}
+#toast{position:fixed;z-index:6;bottom:84px;left:50%;translate:-50%;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;white-space:nowrap}#toast button{border:0;background:none;color:inherit;font-weight:700;min-height:40px;padding:0 12px;text-decoration:underline}
+#prev{position:fixed;inset:0;z-index:8;background:var(--bg);display:grid;grid-template-rows:auto 1fr}#prev div{display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line)}#prev strong{flex:1}#prev iframe{width:100%;height:100%;border:0}
+@media(max-width:760px){#wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:0}#tabs{flex-direction:row;overflow-x:auto;top:65px;z-index:3;background:var(--bg);margin:0 -16px;padding:10px 16px;scrollbar-width:none}#tabs button{flex:none}}
+</style></head><body>
+
+<section id="login" hidden><form id="lform"><div><h2>Masuk admin</h2><p class="soft" style="margin-top:6px">Untuk mengubah isi web portofolio.</p></div>
+<input type="text" name="username" value="admin" autocomplete="username" hidden>
+<div class="f"><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" required></div><button class="b p" id="lgo">Masuk</button><p id="lerr" role="alert" style="color:var(--red)"></p></form></section>
+
+<div id="app" hidden>
+<header><h1>Admin portofolio</h1><button class="b" id="out">Keluar</button></header>
+<p id="demo" hidden>Mode coba: semua bisa diedit dan dipratinjau, tapi belum tersimpan ke web. Penyimpanan aktif setelah dipasang di Vercel.</p>
+<div id="wrap"><nav id="tabs" aria-label="Bagian web"></nav><main><h2 id="ttl" tabindex="-1" style="outline:0"></h2><div id="form"></div></main></div>
+<div id="bar"><p id="state" role="status">Belum ada perubahan</p><button class="b" id="see">Pratinjau</button><button class="b p" id="save" disabled>Simpan</button></div></div>
+<div id="toast" role="status" hidden><span></span><button>Urungkan</button></div>
+<section id="prev" hidden aria-label="Pratinjau"><div><strong>Pratinjau</strong><button class="b" id="shut">Tutup</button></div></section>
+
+<script>{
+const $=i=>document.getElementById(i);
+// Susunan formulir. bi = teks Indonesia + Inggris, big = beberapa paragraf
+const show={k:"show",t:"show"},photo=(k,l="Foto")=>({k,t:"photo",l}),f=(k,l,o={})=>({k,l,t:"text",...o}),bi=(k,l,o={})=>f(k,l,{bi:1,...o}),big=(k,l,o={})=>bi(k,l,{big:1,...o});
+const work=[show,bi("title","Judul"),bi("meta","Keterangan singkat",{h:"Misalnya nama lembaga dan tahun."}),big("text","Penjelasan"),photo("photo")];
+const links=(d,h)=>[show,f("name","Nama"),bi("desc",d),f("url","Link",{t:"url",h})];
+const PAGES=[
+["home","Profil",[f("profile.name","Nama lengkap"),bi("profile.tagline","Status atau jabatan"),bi("profile.focus","Bidang atau konsentrasi",{h:"Bergantian tampil dengan status di halaman Tentang."}),f("profile.university","Kampus"),photo("profile.photo","Foto profil")]],
+["about","Tentang Saya",[big("about.intro","Perkenalan"),big("about.text","Cerita lengkap"),bi("about.closing","Kalimat penutup")]],
+["academic","Akademik",[photo("academic.photo"),{k:"academic.education",t:"list",l:"Pendidikan",n:"pendidikan",f:[show,bi("year","Tahun"),bi("title","Jenjang dan jurusan"),bi("desc","Kampus dan keterangan")]},{k:"academic.certificates",t:"list",l:"Sertifikat",n:"sertifikat",f:[show,bi("title","Nama sertifikat"),f("issuer","Lembaga"),f("year","Tahun"),photo("photo","Foto sertifikat")]}]],
+["leadership","Organisasi",[{k:"leadership.items",t:"list",l:"Peran dan organisasi",n:"peran",f:work},bi("leadership.closing","Kalimat penutup",{big:1})]],
+["articles","Artikel",[big("articles.intro","Pembuka"),big("articles.text","Penjelasan"),{k:"articles.items",t:"list",l:"Daftar artikel",n:"artikel",sorted:1,h:"Artikel terbaru otomatis tampil paling atas.",f:[show,f("url","Link artikel",{t:"url",auto:1,h:"Tempel link dari media. Judul, media, dan tanggal dicoba terisi sendiri."}),bi("title","Judul",{h:"Cukup isi bahasa aslinya."}),f("publisher","Nama media"),f("date","Tanggal terbit",{t:"date"}),f("kind","Kategori",{t:"select",o:[["Opinion","Artikel opini"],["Essay","Tulisan"],["Work of thought","Karya pemikiran"]]}),big("summary","Ringkasan",{h:"Boleh kosong."})]}]],
+["projects","Proyek",[big("projects.intro","Pembuka"),big("projects.text","Penjelasan"),{k:"projects.items",t:"list",l:"Daftar kegiatan",n:"kegiatan",f:work}]],
+["network","Jaringan",[bi("network.heading","Subjudul"),big("network.intro","Pembuka"),big("network.text","Penjelasan"),{k:"network.links",t:"list",l:"Link profesional",n:"link",f:links("Keterangan","Contoh: https://www.linkedin.com/in/nama")},bi("network.closing","Kalimat penutup")]],
+["social","Media Sosial",[bi("social.heading","Subjudul"),big("social.intro","Pembuka"),{k:"social.links",t:"list",l:"Akun media sosial",n:"akun",f:links("Username","Contoh: https://www.instagram.com/nama")},bi("social.closing","Kalimat penutup")]],
+["contact","Kontak",[bi("contact.heading","Subjudul"),big("contact.text","Penjelasan"),f("contact.email","Email",{t:"email"}),bi("contact.closing","Kalimat penutup")]]];
+
+let D=null,base="",sha="",demo=false,page=0,files={},busy=false,uid=0;const site=document.documentElement.dataset.site,KEY="draf-portofolio";
+const get=(o,p)=>p.split(".").reduce((a,k)=>a?.[k],o),set=(o,p,v)=>{const k=p.split("."),l=k.pop();k.reduce((a,x)=>a[x]??={},o)[l]=v};
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(x=>x!=null));return e};
+const text=v=>v==null?"":typeof v=="object"?v.id||v.en||"":String(v);
+const say=(m,err)=>{$("state").textContent=m;$("state").className=err?"err":""};
+const dirty=()=>JSON.stringify(D)!=base;
+let timer;const changed=()=>{const d=dirty();$("save").disabled=!d||busy;say(d?"Ada perubahan yang belum disimpan":"Belum ada perubahan");clearTimeout(timer);timer=setTimeout(()=>{try{d?localStorage.setItem(KEY,JSON.stringify({sha,D,files})):localStorage.removeItem(KEY)}catch{try{localStorage.removeItem(KEY)}catch{}}},400)};
+const used=()=>{const s=JSON.stringify(D);return Object.entries(files).filter(([p])=>s.includes(JSON.stringify(p)))};
+
+// ---- isian ----
+const field=(s,o,done=()=>{})=>{
+const id="i"+ ++uid,hit=()=>{done();changed()};
+if(s.t=="show"){const c=el("input",{type:"checkbox",id,checked:o.show!==false});c.onchange=()=>{o.show=c.checked;hit()};return el("label",{className:"sw"},c,"Tampilkan di web")}
+if(s.t=="list")return list(s,o);
+const box=el("div",{className:"f"});
+if(s.t=="photo"){const v=get(o,s.k),img=v?el("img",{src:files[v]||new URL(v,new URL(site,location.href)).href,alt:""}):null,inp=el("input",{type:"file",accept:"image/*",hidden:true,id});
+inp.onchange=async()=>{const x=inp.files[0];if(!x)return;try{const url=await shrink(x),p=`img/foto-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,6)}.jpg`;files[p]=url;set(o,s.k,p);box.replaceWith(field(s,o,done));hit()}catch{say("Foto tidak bisa dibaca. Pakai JPG atau PNG.",1)}};
+const pick=el("button",{type:"button",className:"b",textContent:v?"Ganti foto":"Pilih foto"});pick.onclick=()=>inp.click();
+const no=v?el("button",{type:"button",className:"b",textContent:"Hapus foto"}):null;if(no)no.onclick=()=>{set(o,s.k,"");box.replaceWith(field(s,o,done));hit()};
+box.append(el("span",{className:"l",textContent:s.l}),el("div",{className:"photo"},img,el("div",{},pick,no,inp)));return box}
+const input=(val,put,i)=>{let e;if(s.t=="select"){e=el("select",{id:i});s.o.forEach(([v,l])=>e.append(el("option",{value:v,textContent:l})));e.value=val}else if(s.big)e=el("textarea",{id:i,value:val});else e=el("input",{id:i,type:s.t,value:val});
+e.oninput=()=>{put(e.value);if(s.t=="url"){const bad=e.value&&!/^https?:\/\//i.test(e.value);err.hidden=!bad}hit()};return e};
+const err=el("p",{className:"soft",hidden:true,textContent:"Link harus diawali https://"});err.style.color="var(--red)";
+box.append(el("label",{htmlFor:id,textContent:s.l}));
+if(s.bi){let v=get(o,s.k);if(v==null||typeof v!="object"){v={id:text(v),en:""};set(o,s.k,v)}
+box.append(input(v.id,x=>v.id=x,id));if(s.h)box.append(el("p",{className:"soft",textContent:s.h}));
+const d=el("details",{},el("summary",{textContent:v.en?"Versi Inggris":"Versi Inggris (masih kosong)"}),input(v.en,x=>v.en=x,id+"e"),el("p",{className:"soft",textContent:"Kalau kosong, teks Indonesia yang tampil."}));d.children[1].setAttribute("aria-label",s.l+" versi Inggris");box.append(d)}
+else{box.append(input(text(get(o,s.k)),x=>set(o,s.k,x),id),err);if(s.auto)autofill(box,o,done);if(s.h)box.append(el("p",{className:"soft",textContent:s.h}))}
+return box};
+
+// Tempel link artikel: isi judul, media, dan tanggal yang masih kosong
+const autofill=(box,o,done)=>{const inp=box.querySelector("input"),go=el("button",{type:"button",className:"b",textContent:"Isi otomatis dari link"}),msg=el("p",{className:"soft"});go.style.marginTop="8px";msg.setAttribute("role","status");let last="";
+const run=async force=>{const u=inp.value.trim();if(!/^https?:\/\/[^\s]+\.[^\s]+/i.test(u)||(!force&&u==last))return;last=u;msg.textContent="Membaca artikel...";go.disabled=true;let j={};try{if(!demo)j=await api({action:"preview",url:u})}catch(e){if(e.status==401){ask();$("lerr").textContent=e.message}}
+if(inp.value.trim()!=u){go.disabled=false;return}
+let host="";try{host=new URL(u).hostname.replace(/^www\./,"")}catch{}
+if(!text(o.title)&&j.title)o.title={id:j.title,en:""};if(!o.publisher)o.publisher=j.site||host;if(!o.date&&j.date)o.date=j.date;if(!text(o.summary)&&j.summary)o.summary={id:j.summary,en:""};
+const n=done.redo();n.querySelector(".item[open] .auto").textContent=j.title?"Terisi dari link. Periksa lagi sebelum menyimpan.":demo?"Mode coba: baru nama media yang terisi. Judul ikut terisi setelah web dipasang.":"Judul tidak terbaca dari media ini. Isi manual, ya."};
+msg.classList.add("auto");go.onclick=()=>run(true);inp.addEventListener("paste",()=>setTimeout(run,50));inp.addEventListener("change",()=>run());box.append(go,msg)};
+
+const list=(s,o,open=-1)=>{let a=get(o,s.k);if(!Array.isArray(a)){a=[];set(o,s.k,a)}
+const box=el("section",{className:"list"}),redo=i=>{const n=list(s,o,i);box.replaceWith(n);changed();return n};
+const add=el("button",{type:"button",className:"b",textContent:"Tambah "+s.n});add.onclick=()=>{const it={};s.f.forEach(x=>it[x.k]=x.t=="show"?true:x.bi?{id:"",en:""}:x.t=="select"?x.o[0][0]:"");a.unshift(it);redo(0).querySelector(".item input:not([type=checkbox])")?.focus()};
+box.append(el("div",{className:"lh"},el("h3",{textContent:s.l}),add));if(!a.length)box.append(el("p",{className:"soft",textContent:`Belum ada ${s.n}. Bagian ini tidak tampil di web.`}));
+if(s.h&&a.length)box.append(el("p",{className:"soft",textContent:s.h}));
+a.forEach((it,i)=>{const nm=el("span"),tag=el("span",{className:"tag",textContent:"Disembunyikan"}),up=()=>{nm.textContent=text(it.title??it.name)||"Tanpa judul";tag.hidden=it.show!==false};up.redo=()=>redo(i);up();
+const act=el("div",{className:"act"}),btn=(t,fn,off,c="")=>{const x=el("button",{type:"button",className:"b "+c,textContent:t,disabled:!!off});x.onclick=fn;act.append(x)},move=d=>{a.splice(i+d,0,a.splice(i,1)[0]);redo(i+d)};
+if(!s.sorted){btn("Naik",()=>move(-1),i==0);btn("Turun",()=>move(1),i==a.length-1)}btn("Hapus",()=>{a.splice(i,1);let n=redo(-1);toast("Dihapus",()=>{a.splice(i,0,it);if(n.isConnected)n.replaceWith(list(s,o,i));changed()})},0,"del");
+box.append(el("details",{className:"item",open:i==open},el("summary",{},nm,tag),el("div",{className:"in"},...s.f.map(x=>field(x,it,up)),act)))});return box};
+
+let tt;const toast=(m,undo)=>{const b=$("toast");b.children[0].textContent=m;b.hidden=false;b.children[1].onclick=()=>{b.hidden=true;undo()};clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,7000)};
+const shrink=async file=>{const u=URL.createObjectURL(file);try{const i=new Image;i.src=u;await i.decode();const k=Math.min(1,1200/Math.max(i.naturalWidth,i.naturalHeight)),c=el("canvas",{width:Math.round(i.naturalWidth*k),height:Math.round(i.naturalHeight*k)}),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.84)}finally{URL.revokeObjectURL(u)}};
+
+const draw=focus=>{$("tabs").replaceChildren(...PAGES.map((p,i)=>{const b=el("button",{type:"button",textContent:p[1]});if(i==page)b.setAttribute("aria-current","page");b.onclick=()=>{page=i;draw(true);scrollTo(0,0)};return b}));
+$("ttl").textContent=PAGES[page][1];$("form").replaceChildren(...PAGES[page][2].map(s=>field(s,D)));if(focus){$("ttl").focus({preventScroll:true});const c=$("tabs").querySelector("[aria-current]");$("tabs").scrollLeft=c.offsetLeft-60}};
+
+// ---- masuk, muat, simpan ----
+const api=async body=>{const r=await fetch("/api/admin",body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"});
+if(!/json/.test(r.headers.get("content-type")||""))throw{none:true};const j=await r.json();if(!r.ok)throw{status:r.status,message:j.error};return j};
+const start=(data,s)=>{D=data;sha=s;files={};draw();base=JSON.stringify(D);let back=false;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.sha==sha&&JSON.stringify(x.D)!=base){D=x.D;files=x.files||{};back=true;draw()}}catch{}
+$("login").hidden=true;$("app").hidden=false;$("demo").hidden=!demo;$("out").hidden=demo;changed();
+if(back){say("Perubahan yang belum disimpan dipulihkan");toast("Draf dipulihkan",()=>{D=JSON.parse(base);files={};draw();changed()});$("toast").children[1].textContent="Buang draf"}};
+$("toast").addEventListener("click",()=>setTimeout(()=>$("toast").children[1].textContent="Urungkan"));
+const ask=()=>{$("app").hidden=true;$("login").hidden=false;$("pw").focus()};
+const load=async()=>{try{const j=await api();start(j.data,j.sha)}catch(e){if(e.status==401)return ask();
+if(e.status){ask();$("lerr").textContent=e.message;return}
+demo=true;try{start(await(await fetch("data.json")).json(),"coba")}catch{ask();$("lerr").textContent="Tidak bisa memuat data. Periksa koneksi, lalu muat ulang."}}};
+$("lform").onsubmit=async e=>{e.preventDefault();$("lerr").textContent="";$("lgo").disabled=true;try{await api({action:"login",password:$("pw").value});$("pw").value="";if(D){$("login").hidden=true;$("app").hidden=false;changed()}else await load()}catch(x){$("lerr").textContent=x.message&&x.status?x.message:"Tidak bisa terhubung. Coba lagi."}$("lgo").disabled=false};
+$("out").onclick=async()=>{if(dirty()&&!$("out").dataset.y){$("out").dataset.y=1;$("out").textContent="Keluar tanpa simpan?";setTimeout(()=>{delete $("out").dataset.y;$("out").textContent="Keluar"},4000);return}try{await api({action:"logout"});localStorage.removeItem(KEY)}catch{}D=null;base="null";location.reload()};
+$("save").onclick=async()=>{if(busy)return;const bad=JSON.stringify(D).match(/"url":"(?!https?:\/\/|")[^"]*"/i);if(bad)return say("Ada link yang belum diawali https://",1);
+if(demo)return say("Mode coba: perubahan hanya ada di layar ini",0);
+const send=used().map(([path,u])=>({path,base64:u.split(",")[1]}));if(JSON.stringify(send).length>4e6)return say("Terlalu banyak foto sekaligus. Kurangi, simpan, lalu tambah lagi.",1);
+busy=true;$("save").disabled=true;$("toast").hidden=true;say("Menyimpan...");const snap=JSON.stringify(D);
+try{const j=await api({action:"save",data:JSON.parse(snap),files:send,sha});sha=j.sha;base=snap;busy=false;changed();if(!dirty())say("Tersimpan. Web diperbarui dalam sekitar 1 menit.")}
+catch(e){busy=false;$("save").disabled=false;if(e.status==401){ask();$("lerr").textContent=e.message}else say(e.status==409?e.message+" Salin perubahanmu, lalu muat ulang halaman ini.":e.message||"Gagal menyimpan. Periksa koneksi, lalu coba lagi.",1)}};
+addEventListener("beforeunload",e=>{if(D&&!demo&&dirty())e.preventDefault()});
+
+// ---- pratinjau ----
+const forView=()=>{let s=JSON.stringify(D);for(const[p,u]of Object.entries(files))s=s.split(JSON.stringify(p)).join(JSON.stringify(u));return JSON.parse(s)};let fr=null;
+$("see").onclick=()=>{fr=el("iframe",{src:site+"#"+PAGES[page][0],title:"Pratinjau web"});$("prev").append(fr);$("prev").hidden=false;$("shut").focus()};
+const shut=()=>{fr?.remove();fr=null;$("prev").hidden=true;$("see").focus()};$("shut").onclick=shut;addEventListener("keydown",e=>{if(e.key=="Escape"&&fr)shut()});
+addEventListener("message",e=>{if(fr&&e.source==fr.contentWindow&&e.origin==location.origin&&e.data?.siap)fr.contentWindow.postMessage({isi:forView()},location.origin)});
+load();
+}</script></body></html>

@@ -1,0 +1,276 @@
+{
+ "profile": {
+  "name": "Nama Anda",
+  "tagline": {
+   "id": "Mahasiswa Magister Manajemen",
+   "en": "Master of Management student"
+  },
+  "focus": {
+   "id": "Konsentrasi Manajemen Strategi",
+   "en": "Strategic Management concentration"
+  },
+  "university": "Universitas Brawijaya",
+  "photo": "img/foto.jpg"
+ },
+ "about": {
+  "intro": {
+   "id": "Saya adalah mahasiswa Magister Manajemen Universitas Brawijaya dengan konsentrasi Manajemen Strategi. Memiliki ketertarikan pada bidang kepemimpinan, manajemen strategis, pengembangan organisasi, dan pemberdayaan masyarakat.",
+   "en": "I am a Master of Management student at Universitas Brawijaya, concentrating in Strategic Management. I am interested in leadership, strategic management, organizational development, and community empowerment."
+  },
+  "text": {
+   "id": "Perjalanan akademik dan organisasi menjadi ruang bagi saya untuk terus belajar, mengembangkan kapasitas diri, membangun relasi, serta memberikan kontribusi yang bermakna.\n\nBagi saya, pendidikan bukan sekadar memperoleh gelar, kepemimpinan bukan sekadar jabatan, dan pengalaman bukan sekadar perjalanan. Semuanya merupakan proses untuk bertumbuh dan memberikan manfaat bagi sesama.",
+   "en": "My academic and organizational journey gives me room to keep learning, develop my abilities, build relationships, and make a meaningful contribution.\n\nTo me, education is more than earning a degree, leadership is more than a position, and experience is more than a journey. All of them are ways to grow and to be of benefit to others."
+  },
+  "closing": {
+   "id": "Learn, Lead, and Make an Impact.",
+   "en": ""
+  }
+ },
+ "academic": {
+  "photo": "img/wisuda.svg",
+  "education": [
+   {
+    "show": true,
+    "year": {
+     "id": "Kini",
+     "en": "Now"
+    },
+    "title": {
+     "id": "Magister Manajemen",
+     "en": "Master of Management"
+    },
+    "desc": {
+     "id": "Universitas Brawijaya. Konsentrasi Manajemen Strategi.",
+     "en": "Universitas Brawijaya. Concentration in Strategic Management."
+    }
+   },
+   {
+    "show": false,
+    "year": {
+     "id": "Tahun",
+     "en": "Year"
+    },
+    "title": {
+     "id": "Program Sarjana",
+     "en": "Bachelor's degree"
+    },
+    "desc": {
+     "id": "Program studi dan universitas",
+     "en": ""
+    }
+   }
+  ],
+  "certificates": [
+   {
+    "show": false,
+    "title": {
+     "id": "Nama pelatihan",
+     "en": "Training name"
+    },
+    "issuer": "Nama lembaga",
+    "year": "2026",
+    "photo": ""
+   }
+  ]
+ },
+ "leadership": {
+  "items": [
+   {
+    "show": true,
+    "title": {
+     "id": "Ketua Umum HMP-UB",
+     "en": "General Chair, HMP-UB"
+    },
+    "meta": {
+     "id": "Himpunan Mahasiswa Pascasarjana Universitas Brawijaya. Saat ini.",
+     "en": "Postgraduate Student Association, Universitas Brawijaya. Current role."
+    },
+    "text": {
+     "id": "Aktif dalam berbagai kegiatan organisasi, baik di lingkungan internal maupun eksternal kampus.\n\nSaat ini dipercaya mengemban amanah sebagai Ketua Umum Himpunan Mahasiswa Pascasarjana Universitas Brawijaya (HMP-UB).\n\nMemiliki pengalaman dalam pengelolaan organisasi, koordinasi kepengurusan, pengembangan sumber daya manusia, kolaborasi, serta pelaksanaan program kerja.",
+     "en": "Active in a range of organizational activities, both on and off campus.\n\nI am currently entrusted to serve as General Chair of the Postgraduate Student Association of Universitas Brawijaya (HMP-UB).\n\nExperienced in managing organizations, coordinating boards, developing people, collaborating, and carrying out work programs."
+    },
+    "photo": "img/rapat.svg"
+   }
+  ],
+  "closing": {
+   "id": "Saya percaya bahwa kepemimpinan bukan hanya tentang posisi dan kewenangan, melainkan tentang tanggung jawab, keteladanan, kolaborasi, dan kebermanfaatan.",
+   "en": "I believe that leadership is not only about position and authority, but about responsibility, setting an example, collaboration, and being of benefit to others."
+  }
+ },
+ "articles": {
+  "intro": {
+   "id": "Ruang untuk menuangkan pemikiran, gagasan, pandangan, serta refleksi terhadap berbagai isu sosial, pendidikan, kepemimpinan, organisasi, dan manajemen.",
+   "en": "A space for my thoughts, ideas, views, and reflections on social issues, education, leadership, organizations, and management."
+  },
+  "text": {
+   "id": "Saya percaya bahwa menulis merupakan salah satu cara untuk merawat pemikiran, membangun perspektif, dan menyampaikan gagasan kepada masyarakat.\n\nDi sini, saya membagikan tulisan, artikel opini, dan berbagai karya pemikiran.",
+   "en": "I believe that writing is one way to nurture thought, build perspective, and share ideas with the public.\n\nHere I share my writings, opinion articles, and other works of thought."
+  },
+  "items": [
+   {
+    "show": false,
+    "title": {
+     "id": "Judul tulisan tentang kepemimpinan",
+     "en": "Title of a piece on leadership"
+    },
+    "kind": "Opinion",
+    "publisher": "Nama media atau penerbit",
+    "summary": {
+     "id": "Satu atau dua kalimat yang merangkum gagasan utama tulisan.",
+     "en": "One or two sentences that sum up the main idea of the piece."
+    },
+    "url": "",
+    "date": "2026-12-22"
+   }
+  ]
+ },
+ "projects": {
+  "intro": {
+   "id": "Terlibat dalam berbagai kegiatan organisasi, pengembangan kepemimpinan, kolaborasi, serta pengabdian kepada masyarakat.",
+   "en": "Involved in organizational activities, leadership development, collaboration, and community service."
+  },
+  "text": {
+   "id": "Memiliki ketertarikan pada inisiatif sosial, pemberdayaan mahasiswa, pengembangan komunitas, dan kegiatan yang memberikan dampak positif bagi lingkungan sekitar.\n\nBagian ini mendokumentasikan berbagai program, kegiatan, kolaborasi, dan kontribusi yang pernah saya jalankan maupun ikuti.",
+   "en": "I am interested in social initiatives, student empowerment, community development, and activities that have a positive impact on the people and places around me.\n\nThis section documents the programs, activities, collaborations, and contributions I have led or taken part in."
+  },
+  "items": [
+   {
+    "show": false,
+    "title": {
+     "id": "Nama program kepemimpinan",
+     "en": "Leadership program name"
+    },
+    "meta": {
+     "id": "Pengembangan kepemimpinan, tahun",
+     "en": "Leadership development, year"
+    },
+    "text": {
+     "id": "Penjelasan singkat tentang kegiatan, peran, dan hasilnya.",
+     "en": "A short description of the activity, your role, and its result."
+    },
+    "photo": "img/pelatihan.svg"
+   },
+   {
+    "show": false,
+    "title": {
+     "id": "Nama kegiatan pengabdian",
+     "en": "Community service name"
+    },
+    "meta": {
+     "id": "Pengabdian kepada masyarakat, tahun",
+     "en": "Community service, year"
+    },
+    "text": {
+     "id": "Penjelasan singkat tentang kegiatan, peran, dan hasilnya.",
+     "en": "A short description of the activity, your role, and its result."
+    },
+    "photo": "img/pengabdian.svg"
+   }
+  ]
+ },
+ "network": {
+  "heading": {
+   "id": "Let's Connect Professionally",
+   "en": ""
+  },
+  "intro": {
+   "id": "Membangun koneksi, memperluas wawasan, dan membuka peluang kolaborasi merupakan bagian penting dari perjalanan profesional.",
+   "en": "Building connections, broadening perspectives, and opening up opportunities to collaborate are an important part of a professional journey."
+  },
+  "text": {
+   "id": "Saya terbuka untuk bertukar gagasan, berdiskusi, membangun relasi, serta berkolaborasi dalam bidang pendidikan, manajemen, kepemimpinan, organisasi, dan pengembangan masyarakat.",
+   "en": "I am open to exchanging ideas, holding discussions, building relationships, and collaborating in education, management, leadership, organizations, and community development."
+  },
+  "links": [
+   {
+    "show": true,
+    "name": "LinkedIn",
+    "desc": {
+     "id": "Riwayat kerja dan koneksi",
+     "en": "Work history and connections"
+    },
+    "url": ""
+   },
+   {
+    "show": false,
+    "name": "Google Scholar",
+    "desc": {
+     "id": "Sitasi dan daftar publikasi lengkap",
+     "en": "Citations and full publication list"
+    },
+    "url": ""
+   }
+  ],
+  "closing": {
+   "id": "Let's connect, collaborate, and grow together.",
+   "en": ""
+  }
+ },
+ "social": {
+  "heading": {
+   "id": "Find Me on Social Media",
+   "en": ""
+  },
+  "intro": {
+   "id": "Terhubung melalui berbagai platform media sosial untuk berbagi aktivitas, perjalanan, pemikiran, pengalaman, dan cerita keseharian.",
+   "en": "Connect with me on social media, where I share my activities, journey, thoughts, experiences, and everyday stories."
+  },
+  "links": [
+   {
+    "show": true,
+    "name": "Instagram",
+    "desc": {
+     "id": "@namaanda",
+     "en": ""
+    },
+    "url": ""
+   },
+   {
+    "show": true,
+    "name": "TikTok",
+    "desc": {
+     "id": "@namaanda",
+     "en": ""
+    },
+    "url": ""
+   },
+   {
+    "show": true,
+    "name": "X",
+    "desc": {
+     "id": "@namaanda",
+     "en": ""
+    },
+    "url": ""
+   },
+   {
+    "show": true,
+    "name": "Threads",
+    "desc": {
+     "id": "@namaanda",
+     "en": ""
+    },
+    "url": ""
+   }
+  ],
+  "closing": {
+   "id": "Follow my journey and stay connected.",
+   "en": ""
+  }
+ },
+ "contact": {
+  "heading": {
+   "id": "Get in Touch",
+   "en": ""
+  },
+  "text": {
+   "id": "Untuk keperluan komunikasi profesional, diskusi akademik, undangan kegiatan, kerja sama, maupun peluang kolaborasi, silakan menghubungi saya melalui email.\n\nI would be delighted to connect, exchange ideas, and explore meaningful collaborations.",
+   "en": "For professional communication, academic discussions, event invitations, partnerships, or opportunities to collaborate, please contact me by email.\n\nI would be delighted to connect, exchange ideas, and explore meaningful collaborations."
+  },
+  "email": "",
+  "closing": {
+   "id": "Let's create something meaningful together.",
+   "en": ""
+  }
+ }
+}
