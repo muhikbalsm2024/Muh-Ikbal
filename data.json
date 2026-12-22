@@ -125,6 +125,21 @@
   "items": [
    {
     "show": true,
+    "url": "https://journal.uin-alauddin.ac.id/index.php/ssbm/article/view/61900",
+    "title": {
+     "id": "Analisis Metode Economic Order Quantity (EOQ) dalam Pengendalian Persediaan pada UD. Herman Mebel | Study of Scientific and Behavioral Management",
+     "en": ""
+    },
+    "publisher": "journal.uin-alauddin.ac.id",
+    "date": "2026-01-16",
+    "kind": "Work of thought",
+    "summary": {
+     "id": "Abstrak\nPenelitian ini bertujuan untuk menganalisis pengendalian persediaan bahan baku menggunakan metode Economic Order Quantity (EOQ) di UD Herman Mebel, yang menarik karena belum banyak UMKM menggunakan pendekatan ilmiah dalam manajemen persediaan. Penelitian ini bersifat kuantitatif deskriptif dengan variabel utama berupa jumlah pemesanan ekonomis, Total Inventory Cost (TIC), Safety Stock (SS), dan Reorder Point (ROP). Data dikumpulkan melalui observasi dan wawancara selama periode Maret–Mei 2025. Hasil penelitian menunjukkan bahwa metode EOQ mampu mengurangi biaya persediaan secara signifikan dan meningkatkan efisiensi pengadaan bahan baku. Keterbatasan penelitian ini adalah fokus pada satu jenis bahan baku dan satu lokasi usaha, sehingga generalisasi hasil terbatas. Keunikan penelitian ini terletak pada penerapan metode EOQ di sektor mebel skala kecil, yang jarang dianalisis dalam literatur manajemen operasional UKM.",
+     "en": ""
+    }
+   },
+   {
+    "show": true,
     "url": "https://cityguide911fm.com/dilema-kota-pendidikan-kejar-nilai-atau-bangun-karakter/",
     "title": {
      "id": "Dilema Kota Pendidikan, Kejar Nilai Atau Bangun Karakter - City Guide 911 FM",
