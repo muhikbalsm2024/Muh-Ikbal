@@ -45,17 +45,17 @@
     }
    },
    {
-    "show": false,
+    "show": true,
     "year": {
-     "id": "Tahun",
+     "id": "2020",
      "en": "Year"
     },
     "title": {
-     "id": "Program Sarjana",
+     "id": "Sarjana Manajemen",
      "en": "Bachelor's degree"
     },
     "desc": {
-     "id": "Program studi dan universitas",
+     "id": "UIN Alauddin Makassar",
      "en": ""
     }
    }
@@ -75,6 +75,22 @@
  },
  "leadership": {
   "items": [
+   {
+    "show": true,
+    "title": {
+     "id": "",
+     "en": ""
+    },
+    "meta": {
+     "id": "",
+     "en": ""
+    },
+    "text": {
+     "id": "",
+     "en": ""
+    },
+    "photo": ""
+   },
    {
     "show": true,
     "title": {
